@@ -1,4 +1,4 @@
-name: Build CARGO APK V74
+name: Build CARGO APK V741
 
 on:
   push:
