@@ -1,4 +1,4 @@
-name: Build CARGO APK V72
+name: Build CARGO APK V74
 
 on:
   push:
@@ -20,17 +20,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Check Android SDK
-        run: |
-          ls "$ANDROID_HOME/platforms"
-          ls "$ANDROID_HOME/build-tools"
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -o Cargo_BLE_Test_V72.zip -d cargo
+        run: unzip -o Cargo_BLE_Test_V74.zip -d cargo
 
       - name: Build APK
         working-directory: cargo
@@ -39,6 +34,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: CARGO-BLE-TEST-V72
+          name: CARGO-BLE-TEST-V74
           path: cargo/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
